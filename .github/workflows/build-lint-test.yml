@@ -51,6 +51,21 @@ jobs:
       - run: npm run build
       # The ESM build resolves relative imports only by their file extension,
       # which nothing else checks, so load both builds the way consumers do.
-      - run: |
-          node --input-type=module -e "await import('nestjs-pino')"
-          node -e "require('nestjs-pino')"
+      - name: Verify ESM and CommonJS package entry points
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { createRequire } from 'node:module';
+          import { __resetOutOfContextForTests as resetEsm, PinoLogger as EsmPinoLogger } from 'nestjs-pino';
+
+          const require = createRequire(import.meta.url);
+          const { __resetOutOfContextForTests: resetCjs, PinoLogger: CjsPinoLogger } = require('nestjs-pino');
+
+          EsmPinoLogger.root = { build: 'esm' };
+          CjsPinoLogger.root = { build: 'cjs' };
+          resetEsm();
+          assert.equal(EsmPinoLogger.root, undefined);
+          assert.deepEqual(CjsPinoLogger.root, { build: 'cjs' });
+          resetCjs();
+          assert.equal(CjsPinoLogger.root, undefined);
+          NODE

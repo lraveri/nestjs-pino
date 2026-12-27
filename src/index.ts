@@ -8,7 +8,11 @@ export {
   registerMicroserviceLogging,
 } from './microservice.js';
 export { NativeLogger } from './NativeLogger.js';
-export { PinoLogger, type RunInContextOptions } from './PinoLogger.js';
+export {
+  __resetOutOfContextForTests,
+  PinoLogger,
+  type RunInContextOptions,
+} from './PinoLogger.js';
 export {
   LoggerModuleAsyncParams,
   MicroserviceParams,

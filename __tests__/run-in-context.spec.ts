@@ -1,8 +1,7 @@
 import { Controller, Get, Injectable } from '@nestjs/common';
 import MemoryStream from 'memorystream';
 
-import { PinoLogger } from '../src';
-import { __resetOutOfContextForTests } from '../src/PinoLogger';
+import { __resetOutOfContextForTests, PinoLogger } from '../src';
 import type { Params } from '../src/params';
 
 import { platforms } from './utils/platforms';
