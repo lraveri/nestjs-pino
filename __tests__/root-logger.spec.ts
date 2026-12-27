@@ -9,8 +9,7 @@ import type { Params } from '../src/params';
 import type { Adapter } from './utils/platforms';
 import { TestCase } from './utils/test-case';
 
-// Both cases below are platform independent, so one adapter is enough. It goes
-// through `Adapter` because `TestCase` takes the loosely instantiated shape.
+// Both cases below are platform independent, so one adapter is enough.
 const PlatformAdapter: Adapter = ExpressAdapter;
 
 function build(params: Omit<Params, 'pinoHttp'> & { pinoHttp?: any } = {}) {
