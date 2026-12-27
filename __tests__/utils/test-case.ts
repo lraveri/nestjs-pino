@@ -6,7 +6,7 @@ import {
   type Type,
   type VersioningOptions,
 } from '@nestjs/common';
-import { AbstractHttpAdapter, NestFactory } from '@nestjs/core';
+import { NestFactory } from '@nestjs/core';
 import MemoryStream from 'memorystream';
 import type pino from 'pino';
 import { Options } from 'pino-http';
@@ -21,6 +21,7 @@ import {
 import { __resetOutOfContextForTests as __resetSingletons } from '../../src/PinoLogger';
 
 import { LogsContainer } from './logs';
+import type { HttpAdapter } from './platforms';
 
 type GlobalPrefixOptions = NonNullable<
   Parameters<INestApplication['setGlobalPrefix']>[1]
@@ -38,7 +39,7 @@ export class TestCase {
   private versioning?: VersioningOptions;
 
   constructor(
-    private readonly adapter: AbstractHttpAdapter<unknown, unknown, unknown>,
+    private readonly adapter: HttpAdapter,
     private readonly moduleMetadata: ModuleMetadata,
   ) {
     this.stream = new MemoryStream('', { readable: false });
